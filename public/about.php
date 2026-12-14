@@ -1,0 +1,1 @@
+<?php include __DIR__.'/../includes/header.php'; ?><section class="container"><h1>About Perla</h1><p>Perla connects customers with women's salons and beauty clinics in one convenient appointment platform.</p></section><?php include __DIR__.'/../includes/footer.php'; ?>

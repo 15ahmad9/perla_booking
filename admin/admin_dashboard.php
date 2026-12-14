@@ -1,0 +1,2 @@
+<?php require_once __DIR__.'/../includes/functions.php';require_role('admin');require __DIR__.'/../includes/panel.php';panel_start('Welcome back, '.$_SESSION['name']); ?>
+<div class="stats-cards"><?php foreach(['Salons'=>'salons','Services'=>'services','Bookings'=>'bookings','Messages'=>'contact_messages','Users'=>'users'] as $l=>$t): ?><div class="card"><strong><?= q('SELECT COUNT(*) FROM '.$t)->fetchColumn() ?></strong><?= $l ?></div><?php endforeach; ?></div><?php panel_end(); ?>
