@@ -1,7 +1,7 @@
 <?php
-function panel_start(string $title): void {
+function panel_start(string $title, string $pageStyles = ''): void {
  $r=role();$prefix=$r==='admin'?'admin':'provider';
- ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($title) ?> | Perla</title><link rel="stylesheet" href="<?= url('css/'.$prefix.'_style.css') ?>"></head><body><div class="<?= $prefix ?>-container"><?php include __DIR__.'/../'.$prefix.'/'.$prefix.'_sidebar.php'; ?><div class="<?= $prefix==='admin'?'main-content':'provider-main' ?>"><?php include __DIR__.'/../'.$prefix.'/'.$prefix.'_header.php'; ?><h1><?= e($title) ?></h1><?php
+ ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= e($title) ?> | Perla</title><link rel="stylesheet" href="<?= url('css/'.$prefix.'_style.css') ?>"><?php if ($pageStyles !== ''): ?><style><?= $pageStyles ?></style><?php endif; ?></head><body><div class="<?= $prefix ?>-container"><?php include __DIR__.'/../'.$prefix.'/'.$prefix.'_sidebar.php'; ?><div class="<?= $prefix==='admin'?'main-content':'provider-main' ?>"><?php include __DIR__.'/../'.$prefix.'/'.$prefix.'_header.php'; ?><h1><?= e($title) ?></h1><?php
 }
 function panel_end(): void { echo '</div></div></body></html>'; }
 function table_view(array $rows,array $columns,?string $edit=null,?string $delete=null):void {
