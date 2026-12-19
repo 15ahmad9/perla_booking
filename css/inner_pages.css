@@ -1,0 +1,104 @@
+/* Perla public pages: shared editorial design, scoped away from the homepage. */
+.site-inner {background:#fbfaf8;color:#252035}
+.site-inner main {min-height:calc(100vh - 180px)}
+.site-inner h1,.site-inner h2,.site-inner h3 {font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.035em;color:#2d2147}
+.site-inner h1 {font-size:clamp(2.35rem,4.6vw,4.3rem);line-height:1.05;margin:0 0 16px}
+.site-inner h2 {font-size:clamp(1.7rem,3vw,2.7rem);margin:0 0 10px}
+.site-inner h3 {font-size:1.5rem;margin:0 0 8px}
+.site-inner p {overflow-wrap:anywhere}
+.site-inner .container {width:min(1320px,88%);margin:clamp(34px,6vw,88px) auto}
+.site-inner .muted,.section-heading p {color:#645e70}
+.site-inner .btn-custom,.site-inner .btn-primary {display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:46px;text-decoration:none;font-size:.92rem;border-radius:8px;padding:12px 20px}
+.site-inner .btn-custom:hover {background:#34254e}
+.site-inner .btn-primary:hover {background:#ffe08a}
+.site-inner a:focus-visible,.site-inner button:focus-visible,.site-inner input:focus-visible,.site-inner select:focus-visible,.site-inner textarea:focus-visible {outline:2px solid #8665ab;outline-offset:3px}
+.site-inner .text-link {color:#4f3b78;font-weight:700;text-decoration:none;font-size:.92rem}
+.site-inner .text-link:hover {text-decoration:underline}
+.page-banner {position:relative;isolation:isolate;display:flex;align-items:center;color:#fff;overflow:hidden;background:#20182d;min-height:clamp(360px,45vw,540px);padding:clamp(40px,7vw,95px) max(6%,calc((100vw - 1320px)/2))}
+.page-banner img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.page-banner::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100c1af5 0%,#20152ce6 25%,#241b36b0 48%,#17102015 100%)}
+.page-banner-inner {max-width:650px;position:relative}
+.site-inner .page-banner h1 {color:white;font-size:clamp(2.8rem,6vw,5.7rem);margin:12px 0 18px}
+.page-banner p {max-width:560px;color:#f0edf7;font-size:clamp(1rem,1.7vw,1.2rem);line-height:1.75;margin:0 0 24px}
+.breadcrumb {color:#ffc93c;text-decoration:none;font-size:.85rem;font-weight:700}
+.breadcrumb:hover {text-decoration:underline}
+.section-heading {display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:0 0 26px}
+.section-heading p {margin:0}
+.section-heading .text-link {display:inline-block;margin-bottom:8px}
+.listing-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.site-inner .listing-card {padding:0;overflow:hidden;border:1px solid #e5dfed;border-radius:14px;display:flex;flex-direction:column;box-shadow:0 12px 30px #3225420b}
+.site-inner .listing-card .salon-image {height:230px;border-radius:0;object-fit:cover}
+.listing-body {padding:23px;display:flex;flex-direction:column;flex:1}
+.listing-body p {margin:4px 0 12px}
+.listing-hours {font-size:.84rem;color:#645e70}
+.listing-bottom {margin-top:auto;padding-top:20px;border-top:1px solid #eee9f4;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.listing-bottom small,.listing-bottom strong {display:block}
+.listing-bottom small {font-size:.78rem;color:#645e70}
+.listing-bottom strong {font-size:1.25rem;color:#2d2147}
+.empty-state {text-align:center;background:white;border:1px solid #e5dfed;border-radius:14px;padding:40px 20px}
+.empty-state p {color:#645e70}
+.auth-layout,.contact-layout,.booking-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.site-inner .auth-layout {max-width:1080px;gap:0;overflow:hidden;border-radius:20px;border:1px solid #e5dfed;background:white;box-shadow:0 20px 65px #32254212}
+.auth-photo {display:flex;align-items:flex-end;min-height:450px;padding:clamp(24px,4vw,48px);color:white;background-size:cover;background-position:center}
+.login-photo {background-image:linear-gradient(0deg,#170f29ef,transparent 85%),url('../assets/images/perla-women-salons.webp')}
+.register-photo {background-image:linear-gradient(0deg,#170f29ef,transparent 85%),url('../assets/images/perla-beauty-clinics.webp')}
+.site-inner .auth-photo h2 {color:#fff;font-size:clamp(2rem,3.8vw,3.5rem)}
+.auth-photo p {color:#e7eaf6;margin:0}
+.form-panel {background:white;border:1px solid #e5dfed;border-radius:15px;padding:clamp(23px,4vw,48px);box-shadow:0 12px 35px #32254209;min-width:0}
+.auth-panel {border:0;border-radius:0;box-shadow:none}
+.site-inner .auth-panel h1 {font-size:clamp(2rem,3vw,3rem)}
+.site-inner .form-panel form {padding:0;box-shadow:none;border:0;background:transparent;margin:24px 0 0}
+.site-inner label {font-size:.9rem;color:#34294c;font-weight:650;margin-bottom:18px}
+.site-inner input,.site-inner select,.site-inner textarea {margin-top:7px;min-height:46px;padding:10px 13px;border-color:#dcd5e5;background:#fdfcfe}
+.site-inner input[type=hidden] {display:none}
+.site-inner input:focus,.site-inner textarea:focus,.site-inner select:focus {border-color:#8665ab;background:white}
+.site-inner textarea {min-height:135px;resize:vertical}
+.site-inner label small {display:block;font-size:.78rem;font-weight:400;color:#645e70;margin-top:5px}
+.field-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.field-wide {grid-column:1/-1}
+.form-submit {width:100%}
+.form-footnote {font-size:.9rem;text-align:center;margin:24px 0 0;color:#645e70}
+.form-footnote a {font-weight:700}
+.form-actions {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.contact-intro {display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;padding:clamp(28px,5vw,60px);background:linear-gradient(0deg,#171020f5,#281a3980),url('../assets/images/perla-beauty-clinics.webp') center/cover;border-radius:15px;color:white}
+.site-inner .contact-intro h1 {color:white}
+.contact-intro p {color:#e7eaf6}
+.contact-link {color:#ffc93c;text-decoration:none;font-weight:700}
+.booking-layout {align-items:start;max-width:1080px!important;gap:24px}
+.booking-layout .section-heading {margin-bottom:0}
+.booking-summary {overflow:hidden;border:1px solid #e5dfed;background:white;border-radius:15px}
+.booking-summary img {width:100%;height:220px;object-fit:cover;display:block}
+.booking-summary>div {padding:25px}
+.booking-summary p {color:#645e70}
+.booking-summary dl {display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0 0;padding-top:18px;border-top:1px solid #e5dfed}
+.booking-summary dt {font-size:.88rem;color:#645e70}.booking-summary dd {margin:0;text-align:right;font-weight:700;color:#4f3b78}
+.profile-layout {max-width:850px!important}
+.profile-identity {display:flex;align-items:center;gap:20px;border-radius:15px;background:#2d2147;color:white;padding:28px}
+.site-inner .profile-identity h2 {color:white;margin:0 0 5px}
+.profile-identity p {margin:0;color:#e7eaf6}
+.profile-avatar {display:grid;place-items:center;flex:0 0 64px;height:64px;border-radius:50%;background:#ffc93c;color:#2d2147;font:2rem Georgia,serif}
+.profile-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border:1px solid #e5dfed;padding:28px}
+.profile-grid>div {padding:0 0 14px;border-bottom:1px solid #e5dfed;min-width:0;overflow-wrap:anywhere}
+.profile-grid dt {font-size:.85rem;margin:0 0 6px;color:#645e70}.profile-grid dd {margin:0;font-weight:600}
+.account-banner {display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,#191221,#4f3b78);padding:clamp(24px,5vw,55px);border-radius:15px;color:white;margin-bottom:44px}
+.site-inner .account-banner h1 {color:#fff;font-size:clamp(2rem,3.6vw,3.5rem)}
+.account-banner p {color:#e7eaf6;margin:0}
+.site-inner .table-wrap {border:1px solid #e5dfed;border-radius:12px}
+.site-inner .styled-table {min-width:700px;background:white}
+.site-inner .styled-table th {background:#2d2147;color:#fff;font-size:.85rem}
+.site-inner .styled-table td {font-size:.9rem}
+.site-inner .styled-table tbody tr:hover {background:#f7f4fb}
+.booking-status {display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;font-size:.77rem;font-weight:700;white-space:nowrap}
+.booking-status::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.status-pending {background:#fff1ce;color:#805200}.status-confirmed {background:#e5edff;color:#24499d}.status-completed {background:#dff5e8;color:#14643b}.status-cancelled {background:#fde6e8;color:#a12135}
+.site-inner .error:not(:empty),.site-inner .success:not(:empty) {padding:12px 15px;border-radius:8px;background:#fde6e8;color:#a12135;font-size:.9rem}
+.site-inner .success:not(:empty) {background:#e6f5ec;color:#14643b}
+.site-inner .error:empty {display:none}
+.about-steps .card {border:1px solid #e5dfed;box-shadow:none;padding:28px}
+.about-steps p {color:#645e70;margin:0}
+.about-contact {margin-top:40px;padding:28px;border-radius:12px;background:#eeeaf5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+@media(max-width:1000px){.listing-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.auth-layout {grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}}
+@media(max-width:760px){.site-inner .container {width:92%}.auth-layout,.contact-layout,.booking-layout {grid-template-columns:minmax(0,1fr)}.auth-photo {min-height:210px}.contact-intro {min-height:280px}.page-banner {min-height:360px}.page-banner::before {background:linear-gradient(90deg,#100c1ae8,#20152c9c 75%,#241b3660)}.listing-grid {grid-template-columns:minmax(0,1fr)}.profile-grid {grid-template-columns:1fr}.form-panel {padding:25px}.site-inner .booking-layout .field-wide {grid-column:auto}}
+@media(max-width:440px){.field-grid {grid-template-columns:minmax(0,1fr)}.profile-identity {align-items:flex-start;overflow-wrap:anywhere}.profile-avatar {flex-basis:45px;height:45px}.site-inner .listing-card .salon-image {height:200px}}
+/* Keep the shared footer typography and contrast identical to Home. */
+.site-inner .home-footer-links h2 {font:700 .95rem/1.2 system-ui,Arial,sans-serif;color:#ffc93c;letter-spacing:normal;margin:7px 0 6px}

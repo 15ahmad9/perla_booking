@@ -32,3 +32,19 @@ English-language graduation-project starter for women's salons and beauty clinic
 - Verify recommendations after confirmed/completed appointments.
 
 Original archive could not be retrieved; this is an independent starter, not a migration of existing production data. PHP/MySQL runtime was unavailable during generation, so execute the manual checks locally before deploying.
+
+## Perla visual refresh
+- Full-screen homepage, shared footer and public page styling.
+- Category and service cards, appointment summary, account and profile pages, authentication and contact forms.
+- Shared Admin/Provider dashboard, active sidebar navigation, record tables, forms and booking status indicators.
+- Existing database schema, authentication, booking rules and routes are retained. No migration is required for this visual update.
+
+## Create a salon and provider account
+In Admin → Salons & Clinics → Add Salon, enter the location details and the
+new provider's first name, last name, unique email and password. Saving
+creates the provider in users with role=provider and links salons.provider_id
+to the new user's ID in one database transaction. The provider can sign in
+with the entered email and password. Phone, date of birth and city can be
+completed later in the provider profile.
+Existing salons and Edit Salon retain their original provider selection.
+No database migration is required.

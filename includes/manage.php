@@ -21,6 +21,10 @@ $scope=$provider?($entity==='bookings'?'s.provider_id':'a.provider_id'):null;
 if($action==='manage'){
  $rows=q($joins.($scope?' WHERE '.$scope.'=?':'').' ORDER BY a.id DESC',$scope?[uid()]:[])->fetchAll();
  panel_start('Manage '.ucfirst($entity));
+ if($entity==='salons' && !$provider && isset($_SESSION['salon_created_notice'])){
+  echo '<p class="success" role="status">'.e($_SESSION['salon_created_notice']).'</p>';
+  unset($_SESSION['salon_created_notice']);
+ }
  if($entity!=='messages') echo '<a class="btn-custom" href="add_'.$singular.'.php">+ Add '.ucfirst($singular).'</a>';
  table_view($rows,$columns,$entity==='messages'?null:'edit_'.$singular.'.php','delete_'.$singular.'.php');panel_end();return;
 }
@@ -71,8 +75,8 @@ if(post()){
  }catch(RuntimeException $ex){$error=$ex instanceof PDOException?'Unable to save or delete. Check related records and unique fields.':$ex->getMessage();}
 }
 panel_start(ucfirst($action).' '.ucfirst($singular));echo '<p class="error">'.e($error).'</p>';
-?><form method="post" enctype="multipart/form-data" class="provider-form"><?= token() ?>
-<?php if($action==='delete'): ?><p>Are you sure you want to delete this record?</p>
+?><form method="post" enctype="multipart/form-data" class="provider-form panel-form"><?= token() ?>
+<?php if($action==='delete'): ?><div class="delete-warning"><h2>Delete this record?</h2><p>This action cannot be undone. Related records may also be affected.</p></div>
 <?php elseif($entity==='salons'): ?>
 <?php field('name','Name',$row['name']??'');select_field('category','Category',['women'=>"Women's Salon",'clinic'=>'Beauty Clinic'],$row['category']??'');select_field('provider_id','Provider',q("SELECT id,name FROM users WHERE role='provider'")->fetchAll(PDO::FETCH_KEY_PAIR),$row['provider_id']??'');field('location','Location',$row['location']??'');field('price','Starting price (JD)',$row['price']??'','number');field('opening_time','Opening time',substr($row['opening_time']??'09:00',0,5),'time');field('closing_time','Closing time',substr($row['closing_time']??'18:00',0,5),'time'); ?>
 <label>Image<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label><?php if(!empty($row['image'])): ?><img class="salon-image" src="<?= e(url('uploads/salons/'.rawurlencode($row['image']))) ?>" alt="Current image"><label><input type="checkbox" name="reset_image" value="1"> Reset image</label><?php endif; ?>
@@ -83,4 +87,4 @@ panel_start(ucfirst($action).' '.ucfirst($singular));echo '<p class="error">'.e(
 select_field('service_id','Service',q("SELECT s.id,CONCAT(a.name,' — ',s.name) FROM services s JOIN salons a ON a.id=s.salon_id".($provider?' WHERE s.provider_id=?':''),$provider?[uid()]:[])->fetchAll(PDO::FETCH_KEY_PAIR),$row['service_id']??'');field('booking_date','Date',$row['booking_date']??'','date');field('booking_time','Time',substr($row['booking_time']??'',0,5),'time');select_field('status','Status',array_combine(['pending','confirmed','completed','cancelled'],['Pending','Confirmed','Completed','Cancelled']),$row['status']??'pending'); ?>
 <?php elseif($entity==='users'): ?>
 <?php foreach(['first_name'=>'First name','last_name'=>'Last name','email'=>'Email','phone'=>'Phone','birth_date'=>'Birth date','city'=>'City'] as $k=>$label)field($k,$label,$row[$k]??'',['email'=>'email','birth_date'=>'date'][$k]??'text',in_array($k,['first_name','last_name','email']));field('password','Password (leave blank to keep current)','','password',!$id);select_field('role','Role',['customer'=>'Customer','provider'=>'Provider','admin'=>'Admin'],$row['role']??'customer'); ?>
-<?php endif; ?><button class="btn-custom"><?= $action==='delete'?'Confirm Delete':'Save' ?></button> <a href="<?= e($list) ?>">Cancel</a></form><?php panel_end(); ?>
+<?php endif; ?><button class="btn-custom <?= $action==='delete'?'btn-danger':'' ?>"><?= $action==='delete'?'Confirm Delete':'Save' ?></button> <a href="<?= e($list) ?>">Cancel</a></form><?php panel_end(); ?>

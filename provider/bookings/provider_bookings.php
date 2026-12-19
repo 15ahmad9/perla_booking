@@ -125,8 +125,8 @@ panel_start('My Bookings', file_get_contents(__DIR__ . '/../../css/provider_book
                     <?php endif; ?>
                 </td>
                 <td class="booking-actions">
-                    <a href="edit_booking.php?id=<?= $id ?>">Edit</a>
-                    <a href="delete_booking.php?id=<?= $id ?>">Delete</a>
+                    <a class="action-edit" href="edit_booking.php?id=<?= $id ?>">Edit</a>
+                    <a class="action-delete" href="delete_booking.php?id=<?= $id ?>">Delete</a>
                 </td>
             </tr>
         <?php endforeach; ?>

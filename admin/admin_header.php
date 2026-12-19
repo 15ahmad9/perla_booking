@@ -1,1 +1,1 @@
-<header class="admin-header"><strong>PERLA. / Admin Panel</strong><span><?= e($_SESSION['name']??'') ?></span><a href="<?= url('public/index.php') ?>">Visit Website</a></header>
+<header class="admin-header"><a class="panel-website" href="<?= e(url('public/index.php')) ?>">← Visit Website</a><div class="panel-user"><span class="panel-avatar" aria-hidden="true"><?= e(strtoupper(substr($_SESSION['name']??'Admin',0,1))) ?></span><span><?= e($_SESSION['name']??'') ?></span></div></header>

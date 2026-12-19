@@ -48,9 +48,11 @@ $rows = q(
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<section class="container">
-    <h1>Welcome, <?= e($_SESSION['name']) ?></h1>
-    <a class="btn-custom" href="view_profile.php">View Profile</a>
+<section class="container account-page">
+    <div class="account-banner">
+        <div><h1>Welcome, <?= e($_SESSION['name']) ?></h1><p>Manage your appointments and personal information.</p></div>
+        <a class="btn-primary" href="view_profile.php">View Profile →</a>
+    </div>
     <?php if (isset($_GET['booked'])): ?>
         <p class="success">Appointment requested successfully.</p>
     <?php endif; ?>
@@ -58,7 +60,7 @@ include __DIR__ . '/../includes/header.php';
         <p class="<?= e($notice['type']) ?>" role="status"><?= e($notice['text']) ?></p>
     <?php endif; ?>
 
-    <h2>My Bookings</h2>
+    <div class="section-heading"><div><h2>My Bookings</h2><p><?= count($rows) ?> appointments</p></div><a class="btn-custom" href="services.php">Book an appointment →</a></div>
     <div class="table-wrap">
         <table class="styled-table">
             <thead>
@@ -76,9 +78,10 @@ include __DIR__ . '/../includes/header.php';
             <tbody>
                 <?php foreach ($rows as $b): ?>
                     <tr>
-                        <?php foreach (['salon_name', 'service_name', 'booking_date', 'booking_time', 'status'] as $k): ?>
+                        <?php foreach (['salon_name', 'service_name', 'booking_date', 'booking_time'] as $k): ?>
                             <td><?= e($b[$k]) ?></td>
                         <?php endforeach; ?>
+                        <td><span class="booking-status status-<?= e($b['status']) ?>"><?= e(ucfirst($b['status'])) ?></span></td>
                         <?php if (role() === 'customer'): ?>
                             <td>
                                 <?php if (in_array($b['status'], ['pending', 'confirmed', 'cancelled'], true)): ?>
@@ -104,7 +107,7 @@ include __DIR__ . '/../includes/header.php';
         </table>
     </div>
     <?php if (!$rows): ?>
-        <p>No bookings yet.</p>
+        <div class="empty-state"><h3>No bookings yet</h3><p>Find your next beauty experience.</p><a class="btn-custom" href="services.php">Browse services</a></div>
     <?php endif; ?>
 </section>
 
