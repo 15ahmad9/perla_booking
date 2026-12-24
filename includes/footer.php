@@ -32,4 +32,13 @@
     </div>
     <div class="home-footer-bottom">© <?= date('Y') ?> Perla. All rights reserved.</div>
 </footer>
-<script>const t=document.querySelector('.menu-toggle');t?.addEventListener('click',()=>{const open=document.querySelector('.nav-links').classList.toggle('active');t.setAttribute('aria-expanded',open);});</script></body></html>
+<script>
+    const t = document.querySelector('.menu-toggle');
+    t?.addEventListener('click', () => {
+        const open = document.querySelector('.nav-links').classList.toggle('active');
+        t.setAttribute('aria-expanded', open);
+    });
+</script>
+</body>
+
+</html>

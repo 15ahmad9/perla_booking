@@ -1,8 +1,11 @@
-<?php require_once __DIR__.'/../includes/functions.php'; $pageStylesheet = 'css/home_hero.css'; $homeFooter = true; include __DIR__.'/../includes/header.php'; ?>
+<?php require_once __DIR__ . '/../includes/functions.php';
+$pageStylesheet = 'css/home_hero.css';
+$homeFooter = true;
+include __DIR__ . '/../includes/header.php'; ?>
 <section class="home-hero" aria-labelledby="home-hero-title">
     <img class="home-hero-photo"
-         src="<?= e(url('assets/images/perla-salon-hero.webp')) ?>"
-         alt="" fetchpriority="high" decoding="async">
+        src="<?= e(url('assets/images/perla-salon-hero.webp')) ?>"
+        alt="" fetchpriority="high" decoding="async">
     <div class="home-hero-content">
         <p class="home-hero-eyebrow">Your beauty. Your time.</p>
         <h1 id="home-hero-title">Make time<br>for <em>you.</em></h1>
@@ -14,10 +17,11 @@
     </div>
 </section>
 <script>
-    (function () {
+    (function() {
         const nav = document.querySelector('.navbar');
         const hero = document.querySelector('.home-hero');
         if (!nav || !hero) return;
+
         function fitHero() {
             hero.style.setProperty('--hero-nav-height', nav.getBoundingClientRect().height + 'px');
         }
@@ -60,20 +64,20 @@
 </section>
 
 <?php if (role() === 'customer'): ?>
-<section class="home-section home-recommendations" aria-labelledby="recommended-title">
-    <div class="home-section-inner">
-        <div class="home-section-heading">
-            <div>
-                <h2 id="recommended-title">Recommended for you</h2>
-                <p>Discover services selected using your booking history and popular choices.</p>
+    <section class="home-section home-recommendations" aria-labelledby="recommended-title">
+        <div class="home-section-inner">
+            <div class="home-section-heading">
+                <div>
+                    <h2 id="recommended-title">Recommended for you</h2>
+                    <p>Discover services selected using your booking history and popular choices.</p>
+                </div>
+                <a class="home-text-link" href="<?= e(url('public/services.php')) ?>">Explore all services <span aria-hidden="true">→</span></a>
             </div>
-            <a class="home-text-link" href="<?= e(url('public/services.php')) ?>">Explore all services <span aria-hidden="true">→</span></a>
+            <?php require __DIR__ . '/../includes/recommendations.php';
+            $services = recommendations(uid());
+            include __DIR__ . '/../includes/home_service_cards.php'; ?>
         </div>
-        <?php require __DIR__.'/../includes/recommendations.php';
-        $services = recommendations(uid());
-        include __DIR__.'/../includes/home_service_cards.php'; ?>
-    </div>
-</section>
+    </section>
 <?php endif; ?>
 
 <section class="home-section home-trending" id="trending-services" aria-labelledby="trending-title">
@@ -85,9 +89,9 @@
             </div>
             <a class="home-text-link" href="<?= e(url('public/services.php')) ?>">View all services <span aria-hidden="true">→</span></a>
         </div>
-        <?php $services=q("SELECT s.*,a.name AS salon_name,COUNT(b.id) AS popularity FROM services s JOIN salons a ON a.id=s.salon_id LEFT JOIN bookings b ON b.service_id=s.id AND b.status IN ('confirmed','completed') GROUP BY s.id,a.name ORDER BY popularity DESC,s.id DESC LIMIT 6")->fetchAll();
-        include __DIR__.'/../includes/home_service_cards.php'; ?>
+        <?php $services = q("SELECT s.*,a.name AS salon_name,COUNT(b.id) AS popularity FROM services s JOIN salons a ON a.id=s.salon_id LEFT JOIN bookings b ON b.service_id=s.id AND b.status IN ('confirmed','completed') GROUP BY s.id,a.name ORDER BY popularity DESC,s.id DESC LIMIT 6")->fetchAll();
+        include __DIR__ . '/../includes/home_service_cards.php'; ?>
     </div>
 </section>
 
-<?php include __DIR__.'/../includes/footer.php'; ?>
+<?php include __DIR__ . '/../includes/footer.php'; ?>

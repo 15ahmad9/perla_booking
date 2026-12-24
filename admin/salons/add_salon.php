@@ -53,9 +53,11 @@ if (post()) {
             throw new RuntimeException('Enter a non-negative price with no more than two decimal places.');
         }
         $validTime = '/^(?:[01]\d|2[0-3]):[0-5]\d$/D';
-        if (!preg_match($validTime, $values['opening_time'])
+        if (
+            !preg_match($validTime, $values['opening_time'])
             || !preg_match($validTime, $values['closing_time'])
-            || $values['opening_time'] >= $values['closing_time']) {
+            || $values['opening_time'] >= $values['closing_time']
+        ) {
             throw new RuntimeException('Closing time must be later than opening time.');
         }
 
@@ -70,7 +72,8 @@ if (post()) {
             if (($file['error'] ?? null) !== UPLOAD_ERR_OK
                 || !is_string($file['tmp_name'] ?? null)
                 || !is_uploaded_file($file['tmp_name'])
-                || ($file['size'] ?? 0) > 5000000) {
+                || ($file['size'] ?? 0) > 5000000
+            ) {
                 throw new RuntimeException('Image upload failed. Choose a JPG, PNG or WebP image up to 5 MB.');
             }
             $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
@@ -84,9 +87,11 @@ if (post()) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $pdo->beginTransaction();
 
-        q("INSERT INTO users (name, first_name, last_name, email, password, role)
+        q(
+            "INSERT INTO users (name, first_name, last_name, email, password, role)
            VALUES (?, ?, ?, ?, ?, 'provider')",
-           [$first . ' ' . $last, $first, $last, $email, $hash]);
+            [$first . ' ' . $last, $first, $last, $email, $hash]
+        );
         $providerId = (int) $pdo->lastInsertId();
 
         if ($image !== null) {
@@ -97,10 +102,20 @@ if (post()) {
             $savedImage = $target;
         }
 
-        q('INSERT INTO salons (provider_id, name, category, location, price, opening_time, closing_time, image)
+        q(
+            'INSERT INTO salons (provider_id, name, category, location, price, opening_time, closing_time, image)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-           [$providerId, $values['name'], $values['category'], $values['location'],
-            $values['price'], $values['opening_time'], $values['closing_time'], $image]);
+            [
+                $providerId,
+                $values['name'],
+                $values['category'],
+                $values['location'],
+                $values['price'],
+                $values['opening_time'],
+                $values['closing_time'],
+                $image
+            ]
+        );
         $pdo->commit();
 
         $_SESSION['salon_created_notice'] = 'Salon and provider account created successfully.';

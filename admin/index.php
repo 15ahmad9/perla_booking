@@ -1,1 +1,2 @@
-<?php header('Location: admin_dashboard.php');exit;
+<?php header('Location: admin_dashboard.php');
+exit;

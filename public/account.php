@@ -50,7 +50,10 @@ include __DIR__ . '/../includes/header.php';
 
 <section class="container account-page">
     <div class="account-banner">
-        <div><h1>Welcome, <?= e($_SESSION['name']) ?></h1><p>Manage your appointments and personal information.</p></div>
+        <div>
+            <h1>Welcome, <?= e($_SESSION['name']) ?></h1>
+            <p>Manage your appointments and personal information.</p>
+        </div>
         <a class="btn-primary" href="view_profile.php">View Profile →</a>
     </div>
     <?php if (isset($_GET['booked'])): ?>
@@ -60,7 +63,12 @@ include __DIR__ . '/../includes/header.php';
         <p class="<?= e($notice['type']) ?>" role="status"><?= e($notice['text']) ?></p>
     <?php endif; ?>
 
-    <div class="section-heading"><div><h2>My Bookings</h2><p><?= count($rows) ?> appointments</p></div><a class="btn-custom" href="services.php">Book an appointment →</a></div>
+    <div class="section-heading">
+        <div>
+            <h2>My Bookings</h2>
+            <p><?= count($rows) ?> appointments</p>
+        </div><a class="btn-custom" href="services.php">Book an appointment →</a>
+    </div>
     <div class="table-wrap">
         <table class="styled-table">
             <thead>
@@ -86,13 +94,13 @@ include __DIR__ . '/../includes/header.php';
                             <td>
                                 <?php if (in_array($b['status'], ['pending', 'confirmed', 'cancelled'], true)): ?>
                                     <form method="POST" class="customer-delete-booking"
-                                          onsubmit="return confirm('Are you sure you want to permanently delete this booking?');"
-                                          style="display:inline-block;margin:0;padding:0;background:transparent;border:0;box-shadow:none;">
+                                        onsubmit="return confirm('Are you sure you want to permanently delete this booking?');"
+                                        style="display:inline-block;margin:0;padding:0;background:transparent;border:0;box-shadow:none;">
                                         <?= token() ?>
                                         <input type="hidden" name="action" value="delete_booking">
                                         <input type="hidden" name="booking_id" value="<?= (int) $b['id'] ?>">
                                         <button type="submit" class="btn-custom"
-                                                style="background:#a12135;color:#fff;padding:8px 13px;border-radius:6px;font-size:13px;white-space:nowrap;">
+                                            style="background:#a12135;color:#fff;padding:8px 13px;border-radius:6px;font-size:13px;white-space:nowrap;">
                                             Delete Booking
                                         </button>
                                     </form>
@@ -107,7 +115,10 @@ include __DIR__ . '/../includes/header.php';
         </table>
     </div>
     <?php if (!$rows): ?>
-        <div class="empty-state"><h3>No bookings yet</h3><p>Find your next beauty experience.</p><a class="btn-custom" href="services.php">Browse services</a></div>
+        <div class="empty-state">
+            <h3>No bookings yet</h3>
+            <p>Find your next beauty experience.</p><a class="btn-custom" href="services.php">Browse services</a>
+        </div>
     <?php endif; ?>
 </section>
 

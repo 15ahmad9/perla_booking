@@ -1,86 +1,102 @@
 /* Scoped styles for Provider / My Bookings. Included in the page head. */
 .booking-table td.booking-status-cell {
-    min-width: 226px;
-    vertical-align: middle;
+  min-width: 226px;
+  vertical-align: middle;
 }
 .booking-table .booking-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 4px 11px;
-    border-radius: 999px;
-    font-size: 12px;
-    line-height: 1.5;
-    font-weight: 700;
-    white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .booking-table .booking-status::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
 }
-.booking-table .status-pending { background: #fff1ce; color: #805200; }
-.booking-table .status-confirmed { background: #e5edff; color: #24499d; }
-.booking-table .status-completed { background: #dff5e8; color: #14643b; }
-.booking-table .status-cancelled { background: #fde6e8; color: #a12135; }
+.booking-table .status-pending {
+  background: #fff1ce;
+  color: #805200;
+}
+.booking-table .status-confirmed {
+  background: #e5edff;
+  color: #24499d;
+}
+.booking-table .status-completed {
+  background: #dff5e8;
+  color: #14643b;
+}
+.booking-table .status-cancelled {
+  background: #fde6e8;
+  color: #a12135;
+}
 
 .booking-table form.booking-status-form {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 0;
-    margin: 8px 0 0;
-    width: max-content;
-    max-width: 100%;
-    min-width: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 8px 0 0;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 .booking-table .booking-status-form select {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    min-height: 32px;
-    margin: 0;
-    padding: 5px 8px;
-    color: #34294c;
-    border: 1px solid #d4cede;
-    border-radius: 6px;
-    background: #fff;
-    font: inherit;
-    font-size: 12px;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 5px 8px;
+  color: #34294c;
+  border: 1px solid #d4cede;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
 }
 .booking-table .booking-status-form button.status-update {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 32px;
-    padding: 5px 10px;
-    margin: 0;
-    background: #4f3b78;
-    color: #ffc93c;
-    border: 1px solid #4f3b78;
-    border-radius: 6px;
-    font: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1.5;
-    white-space: nowrap;
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 10px;
+  margin: 0;
+  background: #4f3b78;
+  color: #ffc93c;
+  border: 1px solid #4f3b78;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
 }
 .booking-table .booking-status-form button.status-update:hover {
-    color: #060608;
-    background: #ffc93c;
-    border-color: #ffc93c;
+  color: #060608;
+  background: #ffc93c;
+  border-color: #ffc93c;
 }
 .booking-table .booking-status-form :is(select, button):focus-visible {
-    outline: 2px solid #4f3b78;
-    outline-offset: 2px;
+  outline: 2px solid #4f3b78;
+  outline-offset: 2px;
 }
-.booking-table .booking-actions { white-space: nowrap; }
-.booking-table .booking-actions a + a { margin-left: 8px; }
+.booking-table .booking-actions {
+  white-space: nowrap;
+}
+.booking-table .booking-actions a + a {
+  margin-left: 8px;
+}

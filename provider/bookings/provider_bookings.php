@@ -91,48 +91,50 @@ panel_start('My Bookings', file_get_contents(__DIR__ . '/../../css/provider_book
             </tr>
         </thead>
         <tbody>
-        <?php foreach ($bookings as $booking): ?>
-            <?php
-            $status = $booking['status'];
-            $options = $transitions[$status] ?? [];
-            $id = (int) $booking['id'];
-            ?>
-            <tr>
-                <td><?= $id ?></td>
-                <td><?= e($booking['customer_name']) ?></td>
-                <td><?= e($booking['service_name']) ?></td>
-                <td><?= e($booking['salon_name']) ?></td>
-                <td><?= e($booking['booking_date']) ?></td>
-                <td><?= e(substr($booking['booking_time'], 0, 5)) ?></td>
-                <td class="booking-status-cell">
-                    <span class="booking-status status-<?= e($status) ?>">
-                        <?= e(ucfirst($status)) ?>
-                    </span>
-                    <?php if ($options): ?>
-                    <form method="POST" class="booking-status-form">
-                        <?= token() ?>
-                        <input type="hidden" name="booking_id" value="<?= $id ?>">
-                        <select name="status" aria-label="New status for booking <?= $id ?>" required>
-                            <option value="">Change status...</option>
-                            <?php foreach ($options as $option): ?>
-                                <option value="<?= e($option) ?>"><?= e(ucfirst($option)) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                        <button type="submit" class="btn-custom status-update">
-                            Update Status
-                        </button>
-                    </form>
-                    <?php endif; ?>
-                </td>
-                <td class="booking-actions">
-                    <a class="action-edit" href="edit_booking.php?id=<?= $id ?>">Edit</a>
-                    <a class="action-delete" href="delete_booking.php?id=<?= $id ?>">Delete</a>
-                </td>
-            </tr>
-        <?php endforeach; ?>
-        <?php if (!$bookings): ?>
-            <tr><td colspan="8">No bookings yet.</td></tr>
-        <?php endif; ?>
+            <?php foreach ($bookings as $booking): ?>
+                <?php
+                $status = $booking['status'];
+                $options = $transitions[$status] ?? [];
+                $id = (int) $booking['id'];
+                ?>
+                <tr>
+                    <td><?= $id ?></td>
+                    <td><?= e($booking['customer_name']) ?></td>
+                    <td><?= e($booking['service_name']) ?></td>
+                    <td><?= e($booking['salon_name']) ?></td>
+                    <td><?= e($booking['booking_date']) ?></td>
+                    <td><?= e(substr($booking['booking_time'], 0, 5)) ?></td>
+                    <td class="booking-status-cell">
+                        <span class="booking-status status-<?= e($status) ?>">
+                            <?= e(ucfirst($status)) ?>
+                        </span>
+                        <?php if ($options): ?>
+                            <form method="POST" class="booking-status-form">
+                                <?= token() ?>
+                                <input type="hidden" name="booking_id" value="<?= $id ?>">
+                                <select name="status" aria-label="New status for booking <?= $id ?>" required>
+                                    <option value="">Change status...</option>
+                                    <?php foreach ($options as $option): ?>
+                                        <option value="<?= e($option) ?>"><?= e(ucfirst($option)) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <button type="submit" class="btn-custom status-update">
+                                    Update Status
+                                </button>
+                            </form>
+                        <?php endif; ?>
+                    </td>
+                    <td class="booking-actions">
+                        <a class="action-edit" href="edit_booking.php?id=<?= $id ?>">Edit</a>
+                        <a class="action-delete" href="delete_booking.php?id=<?= $id ?>">Delete</a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            <?php if (!$bookings): ?>
+                <tr>
+                    <td colspan="8">No bookings yet.</td>
+                </tr>
+            <?php endif; ?>
         </tbody>
     </table>
 </div>
